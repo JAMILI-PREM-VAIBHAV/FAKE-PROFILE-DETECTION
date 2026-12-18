@@ -79,3 +79,35 @@ Status values: **Accepted** (in use), **Proposed** (waiting for approval), **Rej
   - Never use `bot` as a feature. Never train on the 571,000+ unlabelled rows.
 - **Reason:** Two label sources agree on all 25,987 shared IDs. One extra row has only one source, so it is left out until we can explain it. The raw files have 8 malformed rows (unescaped quotes), none labelled.
 - **Evidence:** `artifacts/reports/cresci_stock_2018_verification.json`, made by `src/data/verify_dataset.py`.
+
+## D-008 - Label semantics for the project
+
+- **Date:** 2026-12-18
+- **Status:** Proposed - needs student approval
+- **Decision:** In this project, **fake = account with dataset label `bot` (1)** and **genuine = account with dataset label `human` (0)**. Labels come from signs of coordination (dataset authors), not manual annotation. The report and app must state that "fake" is a dataset-defined class and does not prove a stolen identity or who operates the account.
+- **Reason:** Keeps the meaning of the two classes exact and tied to the verified label source (D-007). Links to D-002.
+- **Evidence:** `docs/PROPOSED_METHODOLOGY.md` section 2; `artifacts/reports/cresci_stock_2018_verification.json`.
+
+## D-009 - Feature plan and leakage rules
+
+- **Date:** 2026-12-18
+- **Status:** Proposed - needs student approval
+- **Decision:** Candidate features from the 16 fields: (A) five counts with `log1p` and zero flags; (B) derived rates, account age (reference date to fix in EDA), creation year/month; (C) profile-completeness flags and text lengths; (D) `lang` (rare grouped on train only), `time_zone` presence/grouping, `verified` (test with and without). Never use `id`, `name`, `screen_name`, `bot`, or tweet text. Fit all preprocessing on the training split only. Final list to be fixed after EDA.
+- **Reason:** Simple, interpretable, and available for a new profile in the web form and CSV upload (D-005). Prevents leakage.
+- **Evidence:** `docs/PROPOSED_METHODOLOGY.md` section 4.
+
+## D-010 - Models and Explainable AI methods
+
+- **Date:** 2026-12-18
+- **Status:** Proposed - needs student approval
+- **Decision:** Train and compare Logistic Regression (baseline), Decision Tree, Random Forest, XGBoost; optional SVM (RBF) and MLP. Choose the final model on validation F1/PR-AUC for the bot class; prefer the simpler model if the gain is small. XAI: SHAP (`TreeExplainer` for tree models, `LinearExplainer` for Logistic Regression) for global summary/bar and local waterfall; checks: additivity, comparison with permutation importance. LIME optional. No deep learning or graph models.
+- **Reason:** Matches the reviewed survey (classical ML, ensembles, explainability gap) and the data (profile fields only, no graph, no text sequences).
+- **Evidence:** `docs/PROPOSED_METHODOLOGY.md` sections 6-7; `docs/RESEARCH_GAP_ANALYSIS.md`.
+
+## D-011 - Split and evaluation protocol
+
+- **Date:** 2026-12-18
+- **Status:** Proposed - needs student approval
+- **Decision:** Stratified 70/15/15 train / validation / test split with a fixed seed (proposed 42). Tune and select on validation. Use the test set once at the end. Positive class = bot. Report accuracy, precision, recall, F1, ROC-AUC, PR-AUC, confusion matrix, and minority-class recall. Imbalance handling (class weights, SMOTE on train only) is tested as an ablation. Extra experiment: time-based split using `created_at`.
+- **Reason:** Avoids optimistic results and leakage; answers the imbalance and temporal-transfer gaps from the survey.
+- **Evidence:** `docs/PROPOSED_METHODOLOGY.md` sections 5 and 8; `docs/RESEARCH_GAP_ANALYSIS.md`.

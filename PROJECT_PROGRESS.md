@@ -19,8 +19,8 @@
 
 **Phase 3 - Dataset preparation (in progress).**
 
-Done: dataset downloaded and verified (rows, fields, labels, missing values, license).
-Next: literature survey review, then EDA and cleaned data for training.
+Done: dataset downloaded and verified (rows, fields, labels, missing values, license). Literature survey read and analysed; research gap analysis and proposed methodology written (awaiting student approval).
+Next: after student approval, EDA and cleaned data for training. No preprocessing, training, backend, or frontend yet.
 
 ## 3. Completed tasks
 
@@ -36,12 +36,17 @@ Next: literature survey review, then EDA and cleaned data for training.
 - [x] Phase 3: Verification script `src/data/verify_dataset.py` written and run.
 - [x] Phase 3: Verification report saved to `artifacts/reports/cresci_stock_2018_verification.json`.
 - [x] Phase 3: Real dataset statistics written into this file (section 7).
+- [x] Phase 3: Literature survey (`Fake_Profile_Detection_Literature_Survey (1).docx`) read completely; 20 papers extracted with missing details marked.
+- [x] Phase 3: Literature survey analysis written (`docs/LITERATURE_SURVEY_ANALYSIS.md`).
+- [x] Phase 3: Research gap analysis written (`docs/RESEARCH_GAP_ANALYSIS.md`).
+- [x] Phase 3: Proposed methodology written (`docs/PROPOSED_METHODOLOGY.md`).
+- [x] Phase 3: Dataset facts re-checked against raw files (SHA-256 hashes, 16 fields, 25,987 rows, 7,479 human / 18,508 bot); raw files not modified.
 
 ## 4. Pending tasks
 
-- [ ] Read and review the literature survey (file is in the workspace, not yet reviewed).
+- [ ] Student: approve the proposed decisions (D-002, D-004, D-005, D-006, D-008, D-009, D-010, D-011) and choose a deployment host.
 - [ ] EDA: plots and short findings (class balance, feature distributions, class-wise differences).
-- [ ] Decide the final feature list and preprocessing plan.
+- [ ] Decide the final feature list and preprocessing plan (from D-009, after EDA).
 - [ ] Phase 3: Build cleaned, split data (train / validation / test).
 - [ ] Phase 4: Model training, comparison, tuning, saved artifacts.
 - [ ] Phase 5: SHAP global and local explanations.
@@ -50,7 +55,7 @@ Next: literature survey review, then EDA and cleaned data for training.
 - [ ] Phase 8: Integration and end-to-end testing.
 - [ ] Phase 9: Report material, diagrams, screenshots.
 - [ ] Phase 10: Deployment.
-- [ ] Student: approve scope wording (D-002), technology stack (D-004), and deployment host.
+- [ ] Student: complete the literature survey from the original papers (authors, years, datasets, metrics, results are missing in the draft) and add the two source papers of `cresci-stock-2018`.
 
 ## 5. Files created and modified
 
@@ -59,9 +64,12 @@ Next: literature survey review, then EDA and cleaned data for training.
 | `README.md` | Project overview, planned structure, repo rules | Created |
 | `.gitignore` | Keeps secrets, raw data, large models out of git | Created |
 | `PROJECT_PROGRESS.md` | This progress report | Updated (Phase 3) |
-| `DECISIONS.md` | Technical decision log (D-001 to D-007) | Updated |
+| `DECISIONS.md` | Technical decision log (D-001 to D-011) | Updated (Phase 3) |
 | `src/data/verify_dataset.py` | Reproducible check of the raw files; writes the JSON report | Created |
 | `artifacts/reports/cresci_stock_2018_verification.json` | Verified facts and statistics of the raw dataset | Created |
+| `docs/LITERATURE_SURVEY_ANALYSIS.md` | Review of all 20 survey papers; missing details marked; comparison table | Created (Phase 3) |
+| `docs/RESEARCH_GAP_ANALYSIS.md` | Gaps from the survey, gaps we can test, gaps we cannot test, non-claims | Created (Phase 3) |
+| `docs/PROPOSED_METHODOLOGY.md` | Label meaning, features, models, XAI, experiments, contribution, limits | Created (Phase 3) |
 
 Raw data in `data/raw/cresci-stock-2018/` is not committed (ignored by `.gitignore`).
 
@@ -144,11 +152,11 @@ All five counts are strongly skewed to the right (max is far above p99). They ne
 
 ## 8. Model training results
 
-None yet. Results table will be filled from real script runs only.
+None yet. Results table will be filled from real script runs only. Proposed model set and evaluation protocol: D-010, D-011 (`docs/PROPOSED_METHODOLOGY.md`).
 
 ## 9. XAI implementation status
 
-Not started. Planned: SHAP global summary and importance, SHAP waterfall for each single prediction, additivity check test.
+Not started. Planned: SHAP global summary and importance, SHAP waterfall for each single prediction, additivity check test. Proposed details: D-010.
 
 ## 10. Testing status
 
@@ -163,14 +171,15 @@ Not started. The verification script ran without error and wrote the report. Pla
 - High missing rate in `url` (85.8%), `time_zone` (72.0%), `location` (32.6%), `description` (22.4%).
 - `verified` is almost useless as a feature (only 77 positive rows).
 - Account creation dates cluster in 2017 (10,607 of 25,987). Collecting dates are 2017, so "account age" means age at collection time.
+- Literature survey used for the methodology is a preliminary draft: no authors, years, venues, DOIs, datasets, features, or metrics for most papers; only three accuracy values (98.24%, 97.206%, 99.12%) and all are marked "verify". See `docs/LITERATURE_SURVEY_ANALYSIS.md` section 1.
 
 ## 12. Important decisions
 
-See `DECISIONS.md`. Summary: D-001 GitHub link (accepted), D-002 scope wording (proposed), D-003 dataset A (accepted), D-004 stack (proposed), D-005 serving rule (proposed), D-006 evaluation rules (proposed), D-007 label and parsing rule (accepted).
+See `DECISIONS.md`. Summary: D-001 GitHub link (accepted), D-002 scope wording (proposed), D-003 dataset A (accepted), D-004 stack (proposed), D-005 serving rule (proposed), D-006 evaluation rules (proposed), D-007 label and parsing rule (accepted), D-008 label semantics (proposed), D-009 feature plan and leakage rules (proposed), D-010 models and XAI methods (proposed), D-011 split and evaluation protocol (proposed).
 
 ## 13. Next steps
 
-1. Review the uploaded literature survey and write the gap analysis.
-2. Student confirms: scope wording (D-002), stack (D-004), deployment host.
-3. EDA script and plots, then the cleaned dataset and the train / validation / test split.
-4. Start Phase 4: baseline model and model comparison.
+1. Student reviews `docs/LITERATURE_SURVEY_ANALYSIS.md`, `docs/RESEARCH_GAP_ANALYSIS.md`, and `docs/PROPOSED_METHODOLOGY.md`, then approves D-002, D-004, D-005, D-006, D-008 to D-011, and chooses a deployment host.
+2. After approval: EDA script and plots, then the cleaned dataset and the train / validation / test split.
+3. Start Phase 4: baseline model and model comparison.
+4. Student completes the survey from the original papers before final report use.
