@@ -33,7 +33,7 @@ This definition depends on approval of **D-002** and **D-008**.
 | **Fake** | Account labelled `bot` by the Bot Repository file and by `users.csv` (`bot` = 1) | Not proof of a stolen identity, not proof of a human-operated impersonator, not all kinds of harmful accounts |
 | **Genuine** | Account labelled `human` in the same two files (`bot` = 0) | Not proof of good behavior or zero spam |
 
-**Label origin (verified, D-007):** the dataset authors labelled accounts from **signs of coordination** in stockrelated (cashtag) tweets from May-September 2017, not from manual annotation. Both label sources agree on all 25,987 shared accounts and disagree on 0.
+**Label origin (verified, D-007):** the dataset authors labelled accounts from **signs of coordination** in stock-related (cashtag) tweets from May-September 2017, not by manual annotation. Both label sources agree on all 25,987 shared accounts and disagree on 0.
 
 **Wording for the report:** "fake = an account the dataset labels as a bot (automated or coordinated inauthentic activity), based on profile and account features". This is the D-002 wording; it needs approval.
 
