@@ -1,0 +1,58 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+*.egg-info/
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environment files and secrets (never commit these)
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+secrets/
+*.secret
+
+# Raw and processed datasets (large, downloaded separately)
+data/raw/
+data/interim/
+data/processed/
+data/external/
+*.csv.gz
+*.zip
+*.parquet
+*.feather
+# Small hand-made sample files are allowed:
+!data/samples/**
+
+# Trained model binaries (large)
+artifacts/*.joblib
+artifacts/*.pkl
+artifacts/*.h5
+artifacts/*.pt
+artifacts/*.onnx
+models/*.joblib
+models/*.pkl
+
+# Node / frontend build
+node_modules/
+dist/
+build/
+.vite/
+
+# Logs
+*.log
+logs/
+
+# Editors and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
