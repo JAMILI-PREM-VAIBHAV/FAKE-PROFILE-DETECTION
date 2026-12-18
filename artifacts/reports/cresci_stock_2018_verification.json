@@ -1,0 +1,355 @@
+{
+  "dataset": "cresci-stock-2018",
+  "verified_on": "2026-12-18",
+  "source": {
+    "users": "https://zenodo.org/records/2686862 (users.csv.zip), DOI 10.5281/zenodo.2686862",
+    "labels": "https://botometer.osome.iu.edu/bot-repository/datasets/cresci-stock-2018/cresci-stock-2018.tar.gz",
+    "papers": [
+      "Cresci et al., $FAKE: Evidence of Spam and Bot Activity in Stock Microblogs on Twitter, ICWSM 2018",
+      "Cresci et al., Cashtag Piggybacking, ACM TWEB 2019, DOI 10.1145/3313184"
+    ],
+    "zenodo_license": "CC BY 4.0",
+    "bot_repository_terms": "Academic research only; entry says 'refer to the creator'; Twitter content policy applies",
+    "label_method": "Signs of coordination (not manual annotation)"
+  },
+  "files": {
+    "users.csv": {
+      "sha256": "476134387ae1204358977942c3e2a4cb2e245f5081223f74aa11972729c31ecd",
+      "size_bytes": 125111432
+    },
+    "cresci-stock-2018.tsv": {
+      "sha256": "b55e5ced0f54d4d2fcdf35f8f281fc2d181a731cfed3549a2df1b9710f4dd6fb",
+      "size_bytes": 493977
+    }
+  },
+  "users_csv": {
+    "columns": [
+      "id",
+      "name",
+      "screen_name",
+      "statuses_count",
+      "followers_count",
+      "friends_count",
+      "favourites_count",
+      "listed_count",
+      "url",
+      "lang",
+      "time_zone",
+      "location",
+      "verified",
+      "description",
+      "created_at",
+      "bot"
+    ],
+    "rows_total": 597413,
+    "rows_well_formed": 597405,
+    "rows_malformed": 8,
+    "malformed_rows": [
+      {
+        "line": 95456,
+        "fields": 15,
+        "id": "35885414"
+      },
+      {
+        "line": 138888,
+        "fields": 15,
+        "id": "870502181023096834"
+      },
+      {
+        "line": 321008,
+        "fields": 15,
+        "id": "3672383065"
+      },
+      {
+        "line": 369555,
+        "fields": 17,
+        "id": "138820454"
+      },
+      {
+        "line": 416244,
+        "fields": 15,
+        "id": "878428070956466176"
+      },
+      {
+        "line": 448057,
+        "fields": 15,
+        "id": "401052623"
+      },
+      {
+        "line": 509344,
+        "fields": 17,
+        "id": "1677397705"
+      },
+      {
+        "line": 595349,
+        "fields": 15,
+        "id": "2795438425"
+      }
+    ],
+    "malformed_rows_labelled": 0,
+    "labelled_rows": 25988,
+    "labelled_counts": {
+      "human": 7479,
+      "bot": 18509
+    }
+  },
+  "tsv_labels": {
+    "rows": 25987,
+    "unique_ids": 25987,
+    "counts": {
+      "human": 7479,
+      "bot": 18508
+    }
+  },
+  "label_agreement": {
+    "shared_ids": 25987,
+    "disagreements": 0,
+    "labelled_in_users_not_in_tsv": [
+      "875859715225505792"
+    ],
+    "labelled_in_tsv_not_in_users": []
+  },
+  "primary_dataset": {
+    "rows": 25987,
+    "human": 7479,
+    "bot": 18508,
+    "bot_pct": 71.22,
+    "rule": "Rows in users.csv with bot in {0,1} whose id is also in the TSV with the same label"
+  },
+  "missing": {
+    "id": {
+      "empty": 0,
+      "empty_pct": 0.0,
+      "na_like_token": 0
+    },
+    "name": {
+      "empty": 78,
+      "empty_pct": 0.3,
+      "na_like_token": 2
+    },
+    "screen_name": {
+      "empty": 0,
+      "empty_pct": 0.0,
+      "na_like_token": 0
+    },
+    "statuses_count": {
+      "empty": 0,
+      "empty_pct": 0.0,
+      "na_like_token": 0
+    },
+    "followers_count": {
+      "empty": 0,
+      "empty_pct": 0.0,
+      "na_like_token": 0
+    },
+    "friends_count": {
+      "empty": 0,
+      "empty_pct": 0.0,
+      "na_like_token": 0
+    },
+    "favourites_count": {
+      "empty": 0,
+      "empty_pct": 0.0,
+      "na_like_token": 0
+    },
+    "listed_count": {
+      "empty": 0,
+      "empty_pct": 0.0,
+      "na_like_token": 0
+    },
+    "url": {
+      "empty": 22288,
+      "empty_pct": 85.77,
+      "na_like_token": 0
+    },
+    "lang": {
+      "empty": 0,
+      "empty_pct": 0.0,
+      "na_like_token": 0
+    },
+    "time_zone": {
+      "empty": 18700,
+      "empty_pct": 71.96,
+      "na_like_token": 0
+    },
+    "location": {
+      "empty": 8481,
+      "empty_pct": 32.64,
+      "na_like_token": 2
+    },
+    "verified": {
+      "empty": 25910,
+      "empty_pct": 99.7,
+      "na_like_token": 0
+    },
+    "description": {
+      "empty": 5821,
+      "empty_pct": 22.4,
+      "na_like_token": 0
+    },
+    "created_at": {
+      "empty": 0,
+      "empty_pct": 0.0,
+      "na_like_token": 0
+    },
+    "bot": {
+      "empty": 0,
+      "empty_pct": 0.0,
+      "na_like_token": 0
+    }
+  },
+  "numeric": {
+    "statuses_count": {
+      "non_numeric": 0,
+      "min": 1,
+      "p25": 215,
+      "median": 620,
+      "p75": 2640,
+      "p95": 18462,
+      "p99": 72681,
+      "max": 1646560,
+      "zeros": 0,
+      "median_human": 1885,
+      "median_bot": 450.0
+    },
+    "followers_count": {
+      "non_numeric": 0,
+      "min": 0,
+      "p25": 2,
+      "median": 24,
+      "p75": 163,
+      "p95": 831,
+      "p99": 4475,
+      "max": 13278631,
+      "zeros": 3352,
+      "median_human": 138,
+      "median_bot": 13.0
+    },
+    "friends_count": {
+      "non_numeric": 0,
+      "min": 0,
+      "p25": 22,
+      "median": 53,
+      "p75": 345,
+      "p95": 1193,
+      "p99": 2730,
+      "max": 163310,
+      "zeros": 723,
+      "median_human": 261,
+      "median_bot": 31.0
+    },
+    "favourites_count": {
+      "non_numeric": 0,
+      "min": 0,
+      "p25": 28,
+      "median": 302,
+      "p75": 1737,
+      "p95": 10626,
+      "p99": 32644,
+      "max": 591805,
+      "zeros": 121,
+      "median_human": 729,
+      "median_bot": 64.0
+    },
+    "listed_count": {
+      "non_numeric": 0,
+      "min": 0,
+      "p25": 0,
+      "median": 0,
+      "p75": 2,
+      "p95": 24,
+      "p99": 175,
+      "max": 52953,
+      "zeros": 15880,
+      "median_human": 1,
+      "median_bot": 0.0
+    }
+  },
+  "categories": {
+    "verified": {
+      "<empty>": 25910,
+      "1": 77
+    },
+    "lang_top10": [
+      [
+        "en",
+        22914
+      ],
+      [
+        "es",
+        636
+      ],
+      [
+        "pt",
+        535
+      ],
+      [
+        "ru",
+        524
+      ],
+      [
+        "zh-cn",
+        300
+      ],
+      [
+        "fr",
+        220
+      ],
+      [
+        "tr",
+        180
+      ],
+      [
+        "de",
+        102
+      ],
+      [
+        "it",
+        96
+      ],
+      [
+        "en-gb",
+        76
+      ]
+    ],
+    "lang_distinct": 42,
+    "time_zone_empty": 18700,
+    "time_zone_distinct_nonempty": 142
+  },
+  "text": {
+    "screen_name": {
+      "mean_len": 12.2,
+      "median_len": 13,
+      "max_len": 15
+    },
+    "name": {
+      "mean_len": 9.3,
+      "median_len": 9,
+      "max_len": 24
+    },
+    "description": {
+      "mean_len": 61.1,
+      "median_len": 58,
+      "max_len": 187
+    }
+  },
+  "dates": {
+    "bad": 0,
+    "min_year": 2006,
+    "max_year": 2017,
+    "by_year": {
+      "2006": 2,
+      "2007": 41,
+      "2008": 249,
+      "2009": 2188,
+      "2010": 1746,
+      "2011": 2639,
+      "2012": 2425,
+      "2013": 1400,
+      "2014": 1309,
+      "2015": 1304,
+      "2016": 2077,
+      "2017": 10607
+    }
+  }
+}
