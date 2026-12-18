@@ -17,9 +17,10 @@
 
 ## 2. Current phase
 
-**Phase 2 - System architecture and project skeleton.** (Planning done. No dataset, model, or app code yet.)
+**Phase 3 - Dataset preparation (in progress).**
 
-Blocked on: literature survey upload and dataset choice (Phase 3 cannot start without them).
+Done: dataset downloaded and verified (rows, fields, labels, missing values, license).
+Next: literature survey review, then EDA and cleaned data for training.
 
 ## 3. Completed tasks
 
@@ -29,16 +30,19 @@ Blocked on: literature survey upload and dataset choice (Phase 3 cannot start wi
 - [x] Phase 1: Development roadmap (10 phases) written.
 - [x] GitHub repo connected and verified: read and write access confirmed.
 - [x] Workspace linked to the repo (`origin` set).
-- [x] Project skeleton docs created: `README.md`, `.gitignore`, `PROJECT_PROGRESS.md`, `DECISIONS.md`.
+- [x] Phase 2: Project skeleton docs created (`README.md`, `.gitignore`, `PROJECT_PROGRESS.md`, `DECISIONS.md`).
+- [x] Phase 3: Student selected dataset A: `cresci-stock-2018`.
+- [x] Phase 3: Data downloaded: Zenodo `users.csv` (profile fields) and Bot Repository label file (`cresci-stock-2018.tsv`).
+- [x] Phase 3: Verification script `src/data/verify_dataset.py` written and run.
+- [x] Phase 3: Verification report saved to `artifacts/reports/cresci_stock_2018_verification.json`.
+- [x] Phase 3: Real dataset statistics written into this file (section 7).
 
 ## 4. Pending tasks
 
-- [ ] Student: upload literature survey.
-- [ ] Student: choose dataset (A, B, or C).
-- [ ] Student: approve scope wording and technology stack.
-- [ ] Literature survey review: methods, datasets, metrics, limits, gaps.
-- [ ] Final methodology and input feature list.
-- [ ] Phase 3: Dataset download, verification report, EDA, cleaning.
+- [ ] Read and review the literature survey (file is in the workspace, not yet reviewed).
+- [ ] EDA: plots and short findings (class balance, feature distributions, class-wise differences).
+- [ ] Decide the final feature list and preprocessing plan.
+- [ ] Phase 3: Build cleaned, split data (train / validation / test).
 - [ ] Phase 4: Model training, comparison, tuning, saved artifacts.
 - [ ] Phase 5: SHAP global and local explanations.
 - [ ] Phase 6: FastAPI backend and tests.
@@ -46,6 +50,7 @@ Blocked on: literature survey upload and dataset choice (Phase 3 cannot start wi
 - [ ] Phase 8: Integration and end-to-end testing.
 - [ ] Phase 9: Report material, diagrams, screenshots.
 - [ ] Phase 10: Deployment.
+- [ ] Student: approve scope wording (D-002), technology stack (D-004), and deployment host.
 
 ## 5. Files created and modified
 
@@ -53,26 +58,89 @@ Blocked on: literature survey upload and dataset choice (Phase 3 cannot start wi
 |---|---|---|
 | `README.md` | Project overview, planned structure, repo rules | Created |
 | `.gitignore` | Keeps secrets, raw data, large models out of git | Created |
-| `PROJECT_PROGRESS.md` | This progress report | Created |
-| `DECISIONS.md` | Technical decision log (D-001 to D-006) | Created |
+| `PROJECT_PROGRESS.md` | This progress report | Updated (Phase 3) |
+| `DECISIONS.md` | Technical decision log (D-001 to D-007) | Updated |
+| `src/data/verify_dataset.py` | Reproducible check of the raw files; writes the JSON report | Created |
+| `artifacts/reports/cresci_stock_2018_verification.json` | Verified facts and statistics of the raw dataset | Created |
 
-No application code, dataset, or model files exist yet.
+Raw data in `data/raw/cresci-stock-2018/` is not committed (ignored by `.gitignore`).
+
+No application code, model, or processed dataset exists yet.
 
 ## 6. Dataset selection status
 
-**Not selected.** Waiting for student choice and literature survey.
+**Selected: A - `cresci-stock-2018`** (student choice, 2026-12-18).
 
-| Option | Source | Size | Labels | Access / license | Limit |
-|---|---|---|---|---|---|
-| A `cresci-stock-2018` | Bot Repository; Zenodo 10.5281/zenodo.2686862 | ~26k (to verify) | Coordination-based | Open; CC BY 4.0 on Zenodo | One topic (stock spam, 2017) |
-| B `cresci-2017` + `cresci-2015` + `gilani-2017` | Bot Repository | ~22k | Human annotated | Academic use, Twitter policy | Mixed sources and years |
-| C `TwiBot-22` | twibot22.github.io | 1M; filter to 20k-30k | Weak supervision + expert audit | Email request; CC BY-NC-ND 4.0 | Access delay; ND license |
+| Item | Verified fact |
+|---|---|
+| Profile data file | `users.csv` from Zenodo record 2686862 (`users.csv.zip`, DOI 10.5281/zenodo.2686862), 125,111,432 bytes |
+| Label file | `cresci-stock-2018.tsv` from Bot Repository `cresci-stock-2018.tar.gz`, 493,977 bytes (25,987 lines, `<id>\t<bot|human>`) |
+| License | Zenodo record: **CC BY 4.0**. Bot Repository: academic research only ("refer to the creator"), Twitter content policy applies |
+| Label method | Signs of coordination, not manual annotation (per the dataset authors) |
+| Collection | Twitter stock-related tweets (cashtags), May-September 2017 |
+| Download date | 2026-12-18 |
 
-Rejected: Kaggle "Fake Profile and Post Detection" (5k, unclear source), Kaggle "Twitter Bots Accounts" (ID and label only), Hugging Face 5k-15k sets, LIMFADD (LLM-augmented).
+## 7. Dataset statistics (verified from raw files)
 
-## 7. Dataset statistics
+All numbers below come from `artifacts/reports/cresci_stock_2018_verification.json`.
 
-None yet. To fill after download: rows, columns, label counts, class ratio, missing values per column, duplicates, license, source URL, download date.
+### 7.1 Rows and labels
+
+| Check | Value |
+|---|---|
+| Rows in `users.csv` | 597,413 (597,405 well formed + 8 malformed; none of the 8 is labelled) |
+| Columns in `users.csv` | 16: `id, name, screen_name, statuses_count, followers_count, friends_count, favourites_count, listed_count, url, lang, time_zone, location, verified, description, created_at, bot` |
+| Rows with a label in `users.csv` (`bot` = 0 or 1) | 25,988 (7,479 human / 18,509 bot) |
+| Labels in `cresci-stock-2018.tsv` | 25,987 (7,479 human / 18,508 bot), no duplicate IDs |
+| Label agreement on shared IDs | 25,987 shared IDs, **0 disagreements** |
+| One extra row in `users.csv` | ID `875859715225505792` is labelled `bot` in `users.csv` but is not in the TSV |
+| **Primary dataset (project rule D-007)** | **25,987 rows: 7,479 human (28.78%) and 18,508 bot (71.22%)** |
+| Class ratio | about 2.47 bots per human (imbalanced; bot is the majority class) |
+
+Note: some papers report other counts for this dataset (for example 6,174 human / 19,808 bot). The verified counts from the raw files are the ones above.
+
+### 7.2 Missing and empty values (primary dataset, n = 25,987)
+
+| Column | Empty | Empty % | Note |
+|---|---|---|---|
+| `url` | 22,288 | 85.77% | Most profiles have no link |
+| `time_zone` | 18,700 | 71.96% | 142 distinct non-empty values |
+| `location` | 8,481 | 32.64% | Free text |
+| `description` | 5,821 | 22.40% | Free text, mean length 61.1, max 187 |
+| `verified` | 25,910 | 99.70% | Only 77 profiles have `verified` = 1 |
+| `name` | 78 | 0.30% | 2 values are literal "none"-like tokens |
+| `statuses_count`, `followers_count`, `friends_count`, `favourites_count`, `listed_count` | 0 | 0% | All numeric, no non-numeric values |
+| `id`, `screen_name`, `lang`, `created_at`, `bot` | 0 | 0% | No empty values |
+
+### 7.3 Numeric feature summary (primary dataset)
+
+| Feature | Min | Median | p95 | p99 | Max | Zeros | Median human | Median bot |
+|---|---|---|---|---|---|---|---|---|
+| `statuses_count` | 1 | 620 | 18,462 | 72,681 | 1,646,560 | 0 | 1,885 | 450 |
+| `followers_count` | 0 | 24 | 831 | 4,475 | 13,278,631 | 3,352 | 138 | 13 |
+| `friends_count` | 0 | 53 | 1,193 | 2,730 | 163,310 | 723 | 261 | 31 |
+| `favourites_count` | 0 | 302 | 10,626 | 32,644 | 591,805 | 121 | 729 | 64 |
+| `listed_count` | 0 | 0 | 24 | 175 | 52,953 | 15,880 | 1 | 0 |
+
+All five counts are strongly skewed to the right (max is far above p99). They need a log-type transform, not raw values.
+
+### 7.4 Text, category, and date fields (primary dataset)
+
+| Field | Fact |
+|---|---|
+| `screen_name` | No empty values, length 1-15 (mean 12.2) |
+| `name` | 78 empty, length up to 24 |
+| `lang` | 42 distinct values; top: `en` 22,914, `es` 636, `pt` 535, `ru` 524, `zh-cn` 300 |
+| `verified` | `1` for 77 rows, empty for the rest |
+| `created_at` | All 25,987 dates parse with format `%a %b %d %H:%M:%S %z %Y`; account creation years 2006-2017 (10,607 accounts from 2017) |
+
+### 7.5 Data quality issues found
+
+1. **8 malformed rows** in `users.csv` (15 or 17 fields instead of 16). Cause: unescaped quotes in the `name` field. None of them is labelled, so the primary dataset is not affected. They are listed in the JSON report.
+2. **One label mismatch between files:** ID `875859715225505792` is labelled in `users.csv` only. Rule D-007 drops it.
+3. **No duplicate IDs** in the labelled rows or in the TSV.
+4. **No hint of data leakage in the columns:** no tweet text is used. But `bot` is the label and must never be a feature.
+5. The file `users.csv` contains 597,413 rows for all stock-tweet users; only 25,987 (4.35%) have a label. Unlabelled rows must not be used for supervised training.
 
 ## 8. Model training results
 
@@ -84,25 +152,25 @@ Not started. Planned: SHAP global summary and importance, SHAP waterfall for eac
 
 ## 10. Testing status
 
-Not started. Planned tests: data schema, preprocessing, model metrics, SHAP additivity, API valid and invalid input, CSV validation, end-to-end runs.
+Not started. The verification script ran without error and wrote the report. Planned tests: data schema, preprocessing, model metrics, SHAP additivity, API valid and invalid input, CSV validation, end-to-end runs.
 
 ## 11. Known issues and limitations
 
-- No open dataset found with 20k-30k *general* fake profiles, clean labels, and rich profile fields.
-- Public labels are mostly bot/spam or coordination labels, not platform ground truth.
-- Labelled data is old (mostly 2011-2017) and from Twitter.
-- The repo is empty, so there is no previous work to review.
+- Labels come from signs of coordination, not manual annotation. Some label noise is likely.
+- Data is one topic (stock spam, 2017) and one platform (Twitter). Generalization to other fake-profile types is not proven.
+- Heavy class imbalance: 71.22% bot. Accuracy alone will be misleading.
+- Strong skew and very large values in count features. Large outliers (for example 13.2M followers) need care.
+- High missing rate in `url` (85.8%), `time_zone` (72.0%), `location` (32.6%), `description` (22.4%).
+- `verified` is almost useless as a feature (only 77 positive rows).
+- Account creation dates cluster in 2017 (10,607 of 25,987). Collecting dates are 2017, so "account age" means age at collection time.
 
 ## 12. Important decisions
 
-See `DECISIONS.md`. Summary: D-001 GitHub link (accepted), D-002 scope wording (proposed), D-003 dataset (pending), D-004 stack (proposed), D-005 serving rule (proposed), D-006 evaluation rules (proposed).
+See `DECISIONS.md`. Summary: D-001 GitHub link (accepted), D-002 scope wording (proposed), D-003 dataset A (accepted), D-004 stack (proposed), D-005 serving rule (proposed), D-006 evaluation rules (proposed), D-007 label and parsing rule (accepted).
 
 ## 13. Next steps
 
-1. Student sends the literature survey and answers the open questions:
-   - Dataset: A, B, or C.
-   - Scope wording: accept or change.
-   - Stack: approve or change.
-   - Deployment host preference.
-2. I review the literature survey and write the gap analysis.
-3. Then start Phase 3: download and verify the dataset.
+1. Review the uploaded literature survey and write the gap analysis.
+2. Student confirms: scope wording (D-002), stack (D-004), deployment host.
+3. EDA script and plots, then the cleaned dataset and the train / validation / test split.
+4. Start Phase 4: baseline model and model comparison.

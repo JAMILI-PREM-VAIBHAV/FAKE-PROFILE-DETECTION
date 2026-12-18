@@ -27,8 +27,9 @@ Status values: **Accepted** (in use), **Proposed** (waiting for approval), **Rej
 
 ## D-003 - Dataset selection
 
-- **Date:** 2026-12-18
-- **Status:** Pending - waiting for student choice and literature survey
+- **Date:** 2026-12-18 (updated 2026-12-18)
+- **Status:** **Accepted** - student chose option A, `cresci-stock-2018`
+- **Decision:** Use `cresci-stock-2018`. Profile fields from Zenodo `users.csv` (DOI 10.5281/zenodo.2686862, CC BY 4.0). Labels from Bot Repository `cresci-stock-2018.tsv`.
 - **Options found:**
   - A. `cresci-stock-2018` - about 26,000 accounts (range 25,982-25,987 in sources; to verify after download). Coordination-based labels. Zenodo CC BY 4.0. One topic (stock spam, 2017).
   - B. Union of `cresci-2017` + `cresci-2015` + `gilani-2017` - about 22,000 accounts. Human labels. Mixed sources and years.
@@ -64,3 +65,17 @@ Status values: **Accepted** (in use), **Proposed** (waiting for approval), **Rej
   - Save metrics to a JSON file from a script. The UI reads that file.
   - Keep dataset statistics, test-set metrics, and live app predictions in separate places.
 - **Reason:** Prevent leakage and invented numbers.
+
+## D-007 - Raw file parsing and label rule (cresci-stock-2018)
+
+- **Date:** 2026-12-18
+- **Status:** Accepted
+- **Decision:**
+  - Parse `users.csv` with the Python `csv` module, not with an automatic line skipper. Keep only rows with 16 fields.
+  - Use rows with `bot` in {0, 1} whose ID also exists in the TSV with the same label.
+  - Result: 25,987 rows (7,479 human, 18,508 bot).
+  - Drop ID `875859715225505792`: it is labelled in `users.csv` only.
+  - Raw files stay out of git (`data/raw/` is ignored). The verification report is in git.
+  - Never use `bot` as a feature. Never train on the 571,000+ unlabelled rows.
+- **Reason:** Two label sources agree on all 25,987 shared IDs. One extra row has only one source, so it is left out until we can explain it. The raw files have 8 malformed rows (unescaped quotes), none labelled.
+- **Evidence:** `artifacts/reports/cresci_stock_2018_verification.json`, made by `src/data/verify_dataset.py`.
